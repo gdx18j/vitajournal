@@ -1,0 +1,60 @@
+enum MeasurementKind { PULSE PRESSURE WEIGHT TEMPERATURE }
+enum RecordCategory { VISIT TEST NOTE PRESCRIPTION }
+
+type User {
+  id: ID!
+  name: String!
+  email: String
+  demo: Boolean!
+}
+
+type Measurement {
+  id: ID!
+  kind: MeasurementKind!
+  value: Float!
+  secondary: Float
+  measuredAt: String!
+  note: String!
+}
+
+type MedicalRecord {
+  id: ID!
+  category: RecordCategory!
+  title: String!
+  recordedAt: String!
+  details: String!
+}
+
+input MeasurementInput {
+  kind: MeasurementKind!
+  value: Float!
+  secondary: Float
+  measuredAt: String!
+  note: String
+}
+
+input MedicalRecordInput {
+  category: RecordCategory!
+  title: String!
+  recordedAt: String!
+  details: String!
+}
+
+type Query {
+  me: User
+  measurements: [Measurement!]!
+  records: [MedicalRecord!]!
+}
+
+type Mutation {
+  register(name: String!, email: String!, password: String!): User!
+  login(email: String!, password: String!): User!
+  demo: User!
+  logout: Boolean!
+  addMeasurement(input: MeasurementInput!): Measurement!
+  updateMeasurement(id: ID!, input: MeasurementInput!): Measurement!
+  deleteMeasurement(id: ID!): Boolean!
+  addRecord(input: MedicalRecordInput!): MedicalRecord!
+  updateRecord(id: ID!, input: MedicalRecordInput!): MedicalRecord!
+  deleteRecord(id: ID!): Boolean!
+}

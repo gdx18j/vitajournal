@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f7">
+  <title>VitaJournal — дневник здоровья</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/phosphor/style.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <main class="boot">
+      <span class="brand-mark"><i class="ph ph-heartbeat" aria-hidden="true"></i></span>
+      <p role="status">Открываем дневник…</p>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Для работы дневника включите JavaScript в браузере.</noscript>
+</body>
+</html>

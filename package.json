@@ -1,0 +1,16 @@
+{
+  "name": "vitajournal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/start.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@phosphor-icons/web": "2.1.2",
+    "graphql": "16.15.0",
+    "mongodb": "6.22.0"
+  }
+}
